@@ -8,16 +8,21 @@ class Main {
     }
 
     public static String calc(String input) {
-        String[] parts = input.split(" ");
+        String[] parts = input.trim().split("\\s+");
+        if (input == null || input.trim().isEmpty()) { throw new RuntimeException("Введите выражение"); }
+        if (parts.length != 3) { throw new RuntimeException("Формат должен быть: a + b"); }
 
-        if (parts.length != 3) { throw new RuntimeException("Неверный формат"); }
+        int a, b;
 
-        int a = Integer.parseInt(parts[0]);
-        int b = Integer.parseInt(parts[2]);
+        try {
+            a = Integer.parseInt(parts[0]);
+            b = Integer.parseInt(parts[2]);
+        } catch (NumberFormatException e) { throw new RuntimeException("Можно вводить только целые числа"); }
         String operation = parts[1];
 
-        if (a > 10 || b > 10 || a < 1 || b < 1) { throw new RuntimeException("Числа должны быть от 1 до 10");}
-
+        final int MIN = 1;
+        final int MAX = 10;
+        if (a > MAX || b > MAX || a < MIN || b < MIN) { throw new RuntimeException("Числа должны быть от " + MIN + " до " + MAX);}
         int result;
 
         switch (operation) {
@@ -25,7 +30,7 @@ class Main {
             case "-": result = a - b; break;
             case "*": result = a * b; break;
             case "/": result = a / b; break;
-            default: throw new RuntimeException("Неверный формат");
+            default: throw new RuntimeException("Недопустимая операция: " + operation + ". Используйте + - * /");
         }
         return String.valueOf(result);
     }
